@@ -40,8 +40,8 @@ my-quiz-app/
 │   └── index.html           # HTML template
 │
 ├── package.json             # Frontend dependencies
-└── README.md                # Project documentation
-***Backend
+└── README.md               # Project documentation
+***Backend***
 
 Navigate to the backend folder:
 
@@ -60,7 +60,7 @@ node server.js
 
 The backend runs on http://localhost:5000.
 
-***Frontend
+***Frontend***
 
 Navigate to the frontend folder:
 
@@ -79,4 +79,38 @@ npm start
 
 The frontend runs on http://localhost:3000 (or your default port).
 
-***Backend routes 
+***Backend routes***
+How to test in Postman:
+
+Open Postman → New Request → GET
+
+URL: http://localhost:5000/quiz/questions
+
+Click Send → You should see the JSON array of questions.
+
+2. Submit Quiz Answers
+
+Endpoint:
+
+POST /quiz/submit
+
+
+Description:
+Accepts the user's answers, calculates the score, and returns the results including which answers were correct/incorrect.
+
+Request Body: (JSON)
+
+{
+  "answers": {
+    "1": 4,
+    "2": 1,
+    "3":2,
+    "4":3,
+    "5":2,
+    "6":1,
+    "7":3,
+    "8":2,
+    "9":4,
+    "10:3
+  }
+}
