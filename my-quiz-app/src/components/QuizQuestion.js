@@ -1,62 +1,46 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 
-function QuizQuestion({ question, index, total, answers, setAnswers, setCurrentIndex, submitQuiz }) {
-  const [timeLeft, setTimeLeft] = useState(300); // 5 minutes in seconds
-
-  // Timer countdown
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(prev => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          alert("Time's up! Submitting quiz...");
-          submitQuiz();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [submitQuiz]);
-
+function QuizQuestion({
+  question,
+  index,
+  total,
+  answers,
+  setAnswers,
+  setCurrentIndex,
+  submitQuiz,
+  timeLeft,
+}) {
   // Handle answer selection
   const handleOptionChange = (e) => {
     setAnswers({ ...answers, [question.id]: parseInt(e.target.value) });
   };
 
-  // Convert seconds to mm:ss
-  const formatTime = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-
-  // Disable right-click, copy, paste, screenshot
-  useEffect(() => {
-    const disableActions = (e) => e.preventDefault();
-    document.addEventListener("contextmenu", disableActions);
-    document.addEventListener("copy", disableActions);
-    document.addEventListener("paste", disableActions);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "PrintScreen") {
-        e.preventDefault();
-        alert("Screenshots are disabled!");
-      }
-    });
-    return () => {
-      document.removeEventListener("contextmenu", disableActions);
-      document.removeEventListener("copy", disableActions);
-      document.removeEventListener("paste", disableActions);
-    };
-  }, []);
+  // Convert seconds -> mm:ss
+  const formatTime = (secs) => {
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  };
 
   return (
     <div className="flex justify-center items-start min-h-screen bg-gray-100 p-4">
       <div className="bg-white shadow-lg rounded-xl p-8 w-full max-w-xl">
+        {/* Header with Question Number + Timer */}
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg text-gray-600">
             Question {index + 1} of {total}
           </h2>
-          <span className="text-red-500 font-bold">Time Left: {formatTime(timeLeft)}</span>
+          <span className="text-red-600 font-semibold">
+            Time Left: {formatTime(timeLeft)}
+          </span>
         </div>
-        <p className="text-2xl font-semibold text-gray-800 mb-6">{question.question}</p>
 
+        {/* Question */}
+        <p className="text-2xl font-semibold text-gray-800 mb-6">
+          {question.question}
+        </p>
+
+        {/* Options */}
         <div className="space-y-4">
           {question.options.map((opt, i) => (
             <label
@@ -76,29 +60,29 @@ function QuizQuestion({ question, index, total, answers, setAnswers, setCurrentI
           ))}
         </div>
 
+        {/* Navigation + Submit Buttons */}
         <div className="flex justify-between mt-6">
-          {index > 0 ? (
-            <button
-              onClick={() => setCurrentIndex(index - 1)}
-              className="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition"
-            >
-              Previous
-            </button>
-          ) : <div></div>}
+          <button
+            onClick={() => setCurrentIndex(index - 1)}
+            disabled={index === 0}
+            className="px-4 py-2 bg-gray-400 text-white rounded hover:bg-gray-500 disabled:opacity-50"
+          >
+            Previous
+          </button>
 
           {index < total - 1 ? (
             <button
               onClick={() => setCurrentIndex(index + 1)}
-              className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+              className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
             >
               Next
             </button>
           ) : (
             <button
               onClick={submitQuiz}
-              className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
+              className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
             >
-              Submit
+              Submit Quiz
             </button>
           )}
         </div>
